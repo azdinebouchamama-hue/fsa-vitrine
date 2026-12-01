@@ -8,6 +8,7 @@
   const canHover = matchMedia('(hover: hover)');
   const duplicate = list.cloneNode(true);
   duplicate.setAttribute('aria-hidden', 'true');
+  duplicate.querySelectorAll('a').forEach(link => link.setAttribute('tabindex', '-1'));
 
   let paused = false;
   let visible = false;
