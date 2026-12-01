@@ -445,6 +445,17 @@ document.querySelectorAll('[data-page]').forEach(item => {
     await view(item.dataset.page);
   });
 });
+for (const field of document.querySelectorAll('.password-control input[type="password"]')) {
+  const toggle = $('#password-toggle').content.firstElementChild.cloneNode(true);
+  toggle.setAttribute('aria-controls', field.id);
+  function showPassword(visible) {
+    field.type = visible ? 'text' : 'password';
+    toggle.setAttribute('aria-label', visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+  }
+  toggle.onclick = () => showPassword(field.type === 'password');
+  field.form.addEventListener('submit', () => showPassword(false));
+  field.after(toggle);
+}
 $('#login-form').onsubmit = event => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);

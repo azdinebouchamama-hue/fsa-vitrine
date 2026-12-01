@@ -32,6 +32,16 @@ h2{margin:0 0 .8rem;font-size:1.22rem}
 label{display:block;font-weight:650;margin:0 0 .7rem}
 label small,.help,.secondary{color:var(--muted);font-weight:400}
 input:not([type=checkbox],[type=radio]),select,textarea{display:block;min-width:0;width:100%;border:1px solid #9fb2ca;border-radius:.45rem;padding:.55rem;margin-top:.35rem;background:white;color:inherit}
+.password-field{margin-bottom:.7rem}
+.password-field label{margin:0}
+.password-control{position:relative}
+.password-control input{min-height:44px}
+.password-control:has(.password-toggle) input{padding-inline-end:3rem}
+.password-control input::-ms-reveal{display:none}
+.password-toggle{position:absolute;inset-block:0;inset-inline-end:0;width:44px;display:grid;place-items:center;padding:0;border-color:transparent;background:transparent}
+.password-toggle svg{width:22px;height:22px}
+.password-toggle .eye-slash{display:none}
+.password-control input[type=text] + .password-toggle .eye-slash{display:inline}
 input[type=file]{background:#f7faff}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
 .wide{grid-column:1/-1}
