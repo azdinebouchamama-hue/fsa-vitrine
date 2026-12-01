@@ -85,3 +85,17 @@
     display: none;
   }
 }
+
+.sponsors-list a {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sponsors-list a:focus-visible {
+  outline: 2px solid #315879;
+  outline-offset: 3px;
+}
